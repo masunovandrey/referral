@@ -28,7 +28,7 @@ let currentLanguage = FALLBACK_LANGUAGE;
 const listeners = new Set();
 
 const categoryTranslations = {
-  'e-commerce & marketplaces': 'E-commerce и маркетплейсы',
+  'e-commerce & marketplaces': 'Онлайн торговля',
   'fashion & accessories': 'Мода и аксессуары',
   'beauty': 'Красота',
   'health': 'Здоровье',

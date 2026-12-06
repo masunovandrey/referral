@@ -32,7 +32,7 @@ describe('i18n', () => {
 
     expect(translateCategory('travel')).toBe('Путешествия');
     expect(translateCategory('fintech')).toBe('Финтех');
-    expect(translateCategory('e-commerce & marketplaces')).toBe('E-commerce и маркетплейсы');
+    expect(translateCategory('e-commerce & marketplaces')).toBe('Онлайн торговля');
   });
 
   it('returns the original category when no translation exists', () => {
