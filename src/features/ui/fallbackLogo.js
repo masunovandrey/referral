@@ -15,7 +15,12 @@ const FALLBACK_LOGO_IMAGES = [
   { category: 'travel', fileName: 'palm.png' },
   { category: 'health', fileName: 'health.png' },
   { category: 'insurance', fileName: 'insurance.png' },
-  { category: 'food', fileName: 'burger.png' }
+  { category: 'food', fileName: 'burger.png' },
+  { category: 'fintech', fileName: 'fintech.png' },
+  { category: 'fashion & accessories', fileName: 'fashion.png' },
+  { category: 'e-commerce & marketplaces', fileName: 'ecommerce.png' },
+  { category: 'wellness & fitness', fileName: 'fitnes.png' },
+  { category: 'mobility & transportation', fileName: 'car.png' }
 ];
 
 export function getFallbackLogoIcon({ companyName, categories = [] } = {}) {
