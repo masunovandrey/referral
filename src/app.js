@@ -467,7 +467,6 @@ async function loadPublicCatalog(root) {
 
   container.innerHTML = `
     <div class="placeholder">
-      <h2>Referral catalog</h2>
       <p>Loading published referral links...</p>
     </div>
   `;
@@ -500,7 +499,6 @@ async function loadPublicCatalog(root) {
     container.classList.add('placeholder');
     container.innerHTML = `
       <div class="placeholder">
-        <h2>Referral catalog</h2>
         <p>Failed to load referral links. Check Firebase configuration and Firestore data.</p>
       </div>
     `;
