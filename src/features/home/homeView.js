@@ -25,8 +25,8 @@ export function renderHomeView(viewModel, emailAuthViewModel, catalog = { groups
         ${viewModel.showVerificationBanner ? renderVerificationBanner(viewModel.identityLabel) : ''}
         ${hero}
         <div class="catalog-toolbar">
-          ${categoryMenu}
           ${searchInput}
+          ${categoryMenu}
         </div>
         <div id="public-catalog-container" class="placeholder">
           ${catalogContent}
