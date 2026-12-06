@@ -7,7 +7,7 @@ describe('renderPublicRows', () => {
     const html = renderPublicRows([]);
 
     expect(html).toContain('No referral links are published yet');
-    expect(html).not.toContain('Referral catalog');
+    expect(html).toContain('Referral catalog');
   });
 
   it('renders translated category labels', () => {
@@ -47,7 +47,7 @@ describe('renderPublicRows', () => {
     expect(html).toContain('Click a company to copy a random referral link.');
     expect(html).toContain('data-company-key="acme"');
     expect(html).toContain('id="public-catalog-feedback"');
-    expect(html).not.toContain('Referral catalog');
+    expect(html).toContain('Referral catalog');
     expect(html).not.toContain('https://acme.example/private-referral');
   });
 });
