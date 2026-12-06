@@ -22,8 +22,8 @@ export function renderPublicRows(groups) {
               <article class="public-row-card">
                 <h3>
                   <span class="fallback-logo" style="background-color: ${getFallbackLogoColor(group.companyName)}">${getFallbackLogoIcon(group)}</span>
-                  <button class="company-copy-button" type="button" data-company-key="${escapeHtmlAttribute(group.companyKey)}">
-                    ${escapeHtml(group.companyName)}
+                  <button class="company-copy-button" type="button" data-company-key="${escapeHtmlAttribute(group.companyKey)}" title="${escapeHtml(group.companyName)}">
+                    <span class="truncate">${escapeHtml(group.companyName)}</span>
                   </button>
                 </h3>
                 <p>${escapeHtml(formatCategories(group.categories))} &middot; ${formatLinkCount(group.linkCount)}</p>

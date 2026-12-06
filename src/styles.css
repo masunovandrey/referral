@@ -36,7 +36,7 @@
   --space-8: 32px;
   --space-12: 48px;
   --space-16: 64px;
-  --container-max: 1120px;
+  --container-max: 72rem;
   background:
     radial-gradient(circle at top, rgba(255, 210, 138, 0.55), transparent 35%),
     linear-gradient(180deg, #f9f4eb 0%, #f3efe7 100%);
@@ -707,7 +707,7 @@ h1 {
   min-height: 240px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .public-row-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -754,6 +754,7 @@ h1 {
   font-weight: var(--font-weight-semibold);
   gap: 12px;
   margin-bottom: 16px;
+  min-width: 0;
 }
 
 .fallback-logo {
@@ -781,6 +782,10 @@ h1 {
   font-size: var(--text-sm);
   line-height: 1.625;
   overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .catalog-toolbar {
@@ -935,11 +940,24 @@ h1 {
   font-weight: var(--font-weight-semibold);
   text-align: left;
   cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .company-copy-button:hover,
 .company-copy-button:focus-visible {
   text-decoration: underline;
+}
+
+.company-copy-button .truncate {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @keyframes collapsible-form-open {
