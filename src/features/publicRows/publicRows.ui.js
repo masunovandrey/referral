@@ -1,5 +1,5 @@
 import { getFallbackLogoColor, getFallbackLogoIcon, getFallbackLogoLetter } from '../ui/fallbackLogo.js';
-import { translateCategory } from '../i18n/i18n.js';
+import { translate, translateCategory } from '../i18n/i18n.js';
 
 export function renderPublicRows(groups) {
   if (groups.length === 0) {
@@ -12,7 +12,7 @@ export function renderPublicRows(groups) {
 
   return `
     <section class="public-rows">
-      <p class="catalog-hint">Click a company to copy a random referral link.</p>
+      <p class="catalog-hint">${translate('home.catalog.hint')}</p>
       <div class="public-row-list">
         ${groups
           .map(

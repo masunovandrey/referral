@@ -23,6 +23,7 @@ describe('renderPublicRows', () => {
     ]);
 
     expect(html).toContain('Путешествия');
+    expect(html).toContain('Нажми на компанию, чтобы скопировать реферральную ссылку');
 
     setLanguage('en');
   });
@@ -43,6 +44,7 @@ describe('renderPublicRows', () => {
     expect(html).toContain('palm.png');
     expect(html).toContain('fintech, travel');
     expect(html).toContain('2 referral links');
+    expect(html).toContain('Click a company to copy a random referral link.');
     expect(html).toContain('data-company-key="acme"');
     expect(html).toContain('id="public-catalog-feedback"');
     expect(html).not.toContain('Referral catalog');

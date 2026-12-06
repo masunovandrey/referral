@@ -6,6 +6,7 @@ const dictionaries = {
     'home.catalog.chips.all': 'All',
     'home.catalog.copySuccess': 'Referral link is copied',
     'home.catalog.empty.all': 'No referral links yet',
+    'home.catalog.hint': 'Click a company to copy a random referral link.',
     'home.catalog.empty.notFound': 'Nothing found',
     'profile.add.title': 'Add referral entry',
     'profile.add.submit': 'Add referral entry'
@@ -17,6 +18,7 @@ const dictionaries = {
     'home.catalog.chips.all': 'Все',
     'home.catalog.copySuccess': 'Реферальная ссылка скопирована',
     'home.catalog.empty.all': 'Пока нет реферальных ссылок',
+    'home.catalog.hint': 'Нажми на компанию, чтобы скопировать реферральную ссылку',
     'home.catalog.empty.notFound': 'Ничего не найдено',
     'profile.add.title': 'Добавить реферальную запись',
     'profile.add.submit': 'Добавить реферальную запись'
