@@ -12,13 +12,19 @@ export function renderHero() {
 
 export function renderSearchInput({ value = '' } = {}) {
   return `
-    <input
-      class="catalog-search__input"
-      type="search"
-      name="query"
-      value="${value}"
-      placeholder="${translate('home.catalog.search.placeholder')}"
-    />
+    <div class="catalog-search__wrapper">
+      <svg class="catalog-search__icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#9ca3af" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        class="catalog-search__input"
+        type="search"
+        name="query"
+        value="${value}"
+        placeholder="${translate('home.catalog.search.placeholder')}"
+      />
+    </div>
   `;
 }
 
@@ -57,6 +63,9 @@ export function renderCategoryMenu({ categories = [], selectedCategory = '' } = 
       >
         <span class="catalog-menu__icon" aria-hidden="true">☰</span>
         <span class="catalog-menu__value">${selectedLabel}</span>
+        <svg class="catalog-menu__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#9ca3af" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
       </button>
       <div class="catalog-menu__dropdown" data-role="category-menu" hidden>
         ${renderCategoryMenuItems({ categories, selectedCategory })}
