@@ -14,7 +14,7 @@ import { renderLoginModal } from './features/ui/loginModal.js';
 import { buildHomeViewModel } from './features/home/homeViewModel.js';
 import { renderHomeView } from './features/home/homeView.js';
 import { renderCategoryMenuItems } from './features/home/homeCatalog.js';
-import { setLanguage, translate } from './features/i18n/i18n.js';
+import { setLanguage, translate, translateCategory } from './features/i18n/i18n.js';
 import {
   createUserRow,
   deleteUserRow,
@@ -489,7 +489,7 @@ async function loadPublicCatalog(root) {
     const categoryMenuToggle = root.querySelector('[data-role="category-menu-toggle"]');
     const categoryMenuValue = categoryMenuToggle?.querySelector('.catalog-menu__value');
     if (categoryMenuValue) {
-      categoryMenuValue.textContent = catalogCategory || translate('home.catalog.chips.all');
+      categoryMenuValue.textContent = catalogCategory ? translateCategory(catalogCategory) : translate('home.catalog.chips.all');
     }
 
     container.classList.remove('placeholder');
@@ -1007,7 +1007,7 @@ function buildCategoryOptions(selectedCategory = '') {
   return referralCategories
     .map((category) => {
       const selected = category === selectedCategory ? ' selected' : '';
-      return `<option value="${escapeHtml(category)}"${selected}>${escapeHtml(category)}</option>`;
+      return `<option value="${escapeHtml(category)}"${selected}>${escapeHtml(translateCategory(category))}</option>`;
     })
     .join('');
 }

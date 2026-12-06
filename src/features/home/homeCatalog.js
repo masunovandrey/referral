@@ -1,5 +1,5 @@
 import { getFallbackLogoColor, getFallbackLogoIcon, getFallbackLogoLetter } from '../ui/fallbackLogo.js';
-import { translate } from '../i18n/i18n.js';
+import { translate, translateCategory } from '../i18n/i18n.js';
 
 export function renderHero() {
   return `
@@ -25,7 +25,7 @@ export function renderSearchInput({ value = '' } = {}) {
 export function renderCategoryMenuItems({ categories = [], selectedCategory = '' } = {}) {
   const items = [
     { value: '', label: translate('home.catalog.chips.all') },
-    ...categories.map((category) => ({ value: category, label: category }))
+    ...categories.map((category) => ({ value: category, label: translateCategory(category) }))
   ];
 
   return items
@@ -44,7 +44,7 @@ export function renderCategoryMenuItems({ categories = [], selectedCategory = ''
 }
 
 export function renderCategoryMenu({ categories = [], selectedCategory = '' } = {}) {
-  const selectedLabel = selectedCategory || translate('home.catalog.chips.all');
+  const selectedLabel = selectedCategory ? translateCategory(selectedCategory) : translate('home.catalog.chips.all');
 
   return `
     <div class="catalog-menu">
@@ -77,7 +77,7 @@ export function renderCompanyCards({ groups = [] } = {}) {
           <span class="fallback-logo" style="background-color: ${getFallbackLogoColor(group.companyName)}">${getFallbackLogoIcon(group)}</span>
           ${group.companyName}
         </h3>
-        <p>${group.categories.join(', ')} · ${group.linkCount} referral links</p>
+        <p>${group.categories.map(translateCategory).join(', ')} · ${group.linkCount} referral links</p>
         <button class="public-row-card__action" type="button" data-company-key="${group.companyKey}">Copy</button>
       </article>
     `

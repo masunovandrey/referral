@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { setLanguage } from '../../src/features/i18n/i18n.js';
 import { renderCollapsibleForm } from '../../src/features/ui/collapsibleForm.js';
 
 describe('collapsibleForm', () => {
@@ -20,5 +21,15 @@ describe('collapsibleForm', () => {
     expect(html).toContain('name="category"');
     expect(html).toContain('<option value="travel">travel</option>');
     expect(html).toContain('Select category');
+  });
+
+  it('renders russian category option labels', () => {
+    setLanguage('ru');
+
+    const html = renderCollapsibleForm({ isOpen: true });
+
+    expect(html).toContain('<option value="travel">Путешествия</option>');
+
+    setLanguage('en');
   });
 });

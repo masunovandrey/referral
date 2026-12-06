@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { setLanguage } from '../../src/features/i18n/i18n.js';
 import { renderCatalogEmptyState, renderCategoryMenu, renderCategoryMenuItems, renderCompanyCards, renderHero, renderSearchInput } from '../../src/features/home/homeCatalog.js';
 
 describe('homeCatalog', () => {
@@ -96,5 +97,30 @@ describe('homeCatalog', () => {
   it('renders empty state and adds cta for logged in users', () => {
     expect(renderCatalogEmptyState({ isLoggedIn: false })).not.toContain('Add your own link');
     expect(renderCatalogEmptyState({ isLoggedIn: true })).toContain('Add your own link');
+  });
+
+  it('renders the russian label for the selected category', () => {
+    setLanguage('ru');
+
+    const html = renderCategoryMenu({ categories: ['travel', 'fintech'], selectedCategory: 'travel' });
+
+    expect(html).toContain('catalog-menu__value');
+    expect(html).toContain('Путешествия');
+    expect(html).toContain('data-category="travel"');
+
+    setLanguage('en');
+  });
+
+  it('renders russian category labels for chips', () => {
+    setLanguage('ru');
+
+    const items = renderCategoryMenuItems({ categories: ['travel', 'fintech'], selectedCategory: 'travel' });
+
+    expect(items).toContain('data-category="travel"');
+    expect(items).toContain('data-category="fintech"');
+    expect(items).toContain('Путешествия');
+    expect(items).toContain('Финтех');
+
+    setLanguage('en');
   });
 });

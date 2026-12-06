@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { getLanguage, setLanguage, subscribeToLanguage, translate } from '../../src/features/i18n/i18n.js';
+import { getLanguage, setLanguage, subscribeToLanguage, translate, translateCategory } from '../../src/features/i18n/i18n.js';
 
 describe('i18n', () => {
   beforeEach(() => {
@@ -21,6 +21,24 @@ describe('i18n', () => {
 
   it('returns the key itself for unknown keys', () => {
     expect(translate('missing.key')).toBe('missing.key');
+  });
+
+  it('returns english categories unchanged', () => {
+    expect(translateCategory('travel')).toBe('travel');
+  });
+
+  it('returns russian translations for known categories', () => {
+    setLanguage('ru');
+
+    expect(translateCategory('travel')).toBe('Путешествия');
+    expect(translateCategory('fintech')).toBe('Финтех');
+    expect(translateCategory('e-commerce & marketplaces')).toBe('E-commerce и маркетплейсы');
+  });
+
+  it('returns the original category when no translation exists', () => {
+    setLanguage('ru');
+
+    expect(translateCategory('unknown-category')).toBe('unknown-category');
   });
 
   it('falls back to english when an unsupported language is set', () => {

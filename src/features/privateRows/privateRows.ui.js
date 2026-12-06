@@ -1,4 +1,5 @@
 import { buildPrivateRowActions, referralCategories } from './privateRows.model.js';
+import { translateCategory } from '../i18n/i18n.js';
 
 export function renderPrivateRows(rows, emptyState) {
   if (rows.length === 0) {
@@ -32,7 +33,7 @@ export function renderPrivateRowCard(row) {
         <dl class="private-row-details">
           <div>
             <dt>Category</dt>
-            <dd>${escapeHtml(row.category || 'Uncategorized')}</dd>
+            <dd>${escapeHtml(row.category ? translateCategory(row.category) : 'Uncategorized')}</dd>
           </div>
           <div>
             <dt>Referral link</dt>
@@ -136,7 +137,7 @@ function buildCategoryOptions(selectedCategory = '') {
   return referralCategories
     .map((category) => {
       const selected = category === selectedCategory ? ' selected' : '';
-      return `<option value="${escapeHtmlAttribute(category)}"${selected}>${escapeHtml(category)}</option>`;
+      return `<option value="${escapeHtmlAttribute(category)}"${selected}>${escapeHtml(translateCategory(category))}</option>`;
     })
     .join('');
 }

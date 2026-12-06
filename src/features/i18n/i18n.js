@@ -27,6 +27,38 @@ const FALLBACK_LANGUAGE = 'en';
 let currentLanguage = FALLBACK_LANGUAGE;
 const listeners = new Set();
 
+const categoryTranslations = {
+  'e-commerce & marketplaces': 'E-commerce и маркетплейсы',
+  'fashion & accessories': 'Мода и аксессуары',
+  'beauty': 'Красота',
+  'health': 'Здоровье',
+  'wellness & fitness': 'Благополучие и фитнес',
+  'food': 'Еда',
+  'travel': 'Путешествия',
+  'mobility & transportation': 'Мобильность и транспорт',
+  'fintech': 'Финтех',
+  'insurance': 'Страхование',
+  'telecom & connectivity': 'Телеком и связь',
+  'utilities & home': 'Коммунальные услуги и дом',
+  'real estate': 'Недвижимость',
+  'software': 'Программное обеспечение',
+  'education': 'Образование',
+  'entertainment': 'Развлечения',
+  'games': 'Игры',
+  'pet': 'Питомцы',
+  'baby & family': 'Дети и семья'
+};
+
+export function translateCategory(category) {
+  const value = String(category ?? '').trim();
+  const normalizedValue = value.toLowerCase();
+  const translatedCategory = Object.prototype.hasOwnProperty.call(categoryTranslations, normalizedValue)
+    ? categoryTranslations[normalizedValue]
+    : value;
+
+  return currentLanguage === 'ru' ? translatedCategory : value;
+}
+
 export function getLanguage() {
   return currentLanguage;
 }

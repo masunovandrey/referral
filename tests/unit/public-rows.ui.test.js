@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { setLanguage } from '../../src/features/i18n/i18n.js';
 import { renderPublicRows } from '../../src/features/publicRows/publicRows.ui.js';
 
 describe('renderPublicRows', () => {
@@ -6,6 +7,23 @@ describe('renderPublicRows', () => {
     const html = renderPublicRows([]);
 
     expect(html).toContain('No referral links are published yet');
+  });
+
+  it('renders translated category labels', () => {
+    setLanguage('ru');
+
+    const html = renderPublicRows([
+      {
+        companyKey: 'acme',
+        companyName: 'Acme',
+        categories: ['travel'],
+        linkCount: 1
+      }
+    ]);
+
+    expect(html).toContain('Путешествия');
+
+    setLanguage('en');
   });
 
   it('renders company cards without exposing referral links', () => {

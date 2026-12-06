@@ -1,4 +1,5 @@
 import { referralCategories } from '../privateRows/privateRows.model.js';
+import { translateCategory } from '../i18n/i18n.js';
 
 export function renderCollapsibleForm({ isOpen = false, title = 'Add referral entry', categories = referralCategories } = {}) {
   if (!isOpen) {
@@ -6,7 +7,7 @@ export function renderCollapsibleForm({ isOpen = false, title = 'Add referral en
   }
 
   const categoryOptions = categories
-    .map((category) => `<option value="${category}">${category}</option>`)
+    .map((category) => `<option value="${category}">${translateCategory(category)}</option>`)
     .join('');
 
   return `

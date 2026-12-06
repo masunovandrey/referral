@@ -1,4 +1,5 @@
 import { getFallbackLogoColor, getFallbackLogoIcon, getFallbackLogoLetter } from '../ui/fallbackLogo.js';
+import { translateCategory } from '../i18n/i18n.js';
 
 export function renderPublicRows(groups) {
   if (groups.length === 0) {
@@ -37,7 +38,7 @@ export function renderPublicRows(groups) {
 }
 
 function formatCategories(categories) {
-  return categories.length > 0 ? categories.join(', ') : 'Uncategorized';
+  return categories.length > 0 ? categories.map(translateCategory).join(', ') : 'Uncategorized';
 }
 
 function formatLinkCount(linkCount) {
