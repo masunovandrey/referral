@@ -143,7 +143,7 @@ select {
 .app-header__center {
   flex: 1;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .app-header__logo {
