@@ -1,6 +1,7 @@
 import { getLanguage } from '../i18n/i18n.js';
 
 const LANGUAGE_LABELS = { en: 'EN', ru: 'RU', de: 'DE' };
+const LOGO_SRC = `${import.meta.env.BASE_URL}redesign/02-referral-logo.png`;
 
 export function renderHeader({ isAuthenticated = false, isEmailVerified = false } = {}) {
   const isProfileAvailable = Boolean(isAuthenticated) && isEmailVerified;
@@ -12,7 +13,9 @@ export function renderHeader({ isAuthenticated = false, isEmailVerified = false 
     <header class="app-header">
       <div class="app-header__left"></div>
       <div class="app-header__center">
-        <a class="app-header__logo" href="#/">Referral</a>
+        <a class="app-header__logo" href="#/">
+          <img class="app-header__logo-image" src="${LOGO_SRC}" alt="Referral" />
+        </a>
       </div>
       <div class="app-header__right">
         <div class="app-header__language">

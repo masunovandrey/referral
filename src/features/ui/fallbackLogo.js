@@ -23,6 +23,12 @@ const FALLBACK_LOGO_IMAGES = [
   { category: 'mobility & transportation', fileName: 'car.png' }
 ];
 
+const CATEGORY_ILLUSTRATIONS = [
+  { category: 'mobility & transportation', fileName: '03-mobility-illustration.png' },
+  { category: 'fintech', fileName: '04-fintech-illustration.png' },
+  { category: 'entertainment', fileName: '05-entertainment-illustration.png' }
+];
+
 export function getFallbackLogoIcon({ companyName, categories = [] } = {}) {
   const normalizedCategories = (categories ?? []).map(
     (category) => String(category ?? '').trim().toLowerCase()
@@ -37,6 +43,19 @@ export function getFallbackLogoIcon({ companyName, categories = [] } = {}) {
   }
 
   return getFallbackLogoLetter(companyName);
+}
+
+export function getCategoryIllustration(category) {
+  const normalizedCategory = String(category ?? '').trim().toLowerCase();
+  const illustration = CATEGORY_ILLUSTRATIONS.find(
+    (entry) => entry.category === normalizedCategory
+  );
+
+  if (!illustration) {
+    return '';
+  }
+
+  return `${import.meta.env.BASE_URL}redesign/${illustration.fileName}`;
 }
 
 export function getFallbackLogoLetter(companyName) {

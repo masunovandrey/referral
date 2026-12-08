@@ -1,7 +1,7 @@
 const dictionaries = {
   en: {
     'home.hero.title': 'Referral links in one click',
-    'home.hero.subtitle': 'Choose a company — the link will be copied automatically',
+    'home.hero.subtitle': 'Choose a company — get your referral link instantly.',
     'home.catalog.search.placeholder': 'Search by company or category',
     'home.catalog.chips.all': 'All',
     'home.catalog.copySuccess': 'Referral link is copied',
@@ -13,7 +13,7 @@ const dictionaries = {
   },
   ru: {
     'home.hero.title': 'Реферальные ссылки в один клик',
-    'home.hero.subtitle': 'Выберите компанию — ссылка будет скопирована автоматически',
+    'home.hero.subtitle': 'Выбери компанию — ссылка будет скопирована автоматически',
     'home.catalog.search.placeholder': 'Поиск по названию или категории',
     'home.catalog.chips.all': 'Все',
     'home.catalog.copySuccess': 'Реферальная ссылка скопирована',

@@ -8,7 +8,9 @@ describe('homeCatalog', () => {
 
     expect(html).toContain('hero__title');
     expect(html).toContain('hero__subtitle');
-    expect(html).toContain('Referral links in one click');
+    expect(html).toContain('Referral links in');
+    expect(html).toContain('hero__title-accent');
+    expect(html).toContain('one click');
   });
 
   it('renders the search input with value and placeholder', () => {

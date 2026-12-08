@@ -528,6 +528,7 @@ function wireCompanyCopyButtons(container, groups) {
 
         if (feedback) {
           feedback.textContent = `Copied referral link for ${group.companyName}.`;
+          feedback.classList.add('form-feedback--success');
         }
 
         try {
@@ -538,6 +539,7 @@ function wireCompanyCopyButtons(container, groups) {
       } catch (error) {
         if (feedback) {
           feedback.textContent = `Could not copy the referral link for ${group.companyName}.`;
+          feedback.classList.add('form-feedback--error');
         }
       }
     });
