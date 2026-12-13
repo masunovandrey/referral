@@ -24,6 +24,23 @@ describe('buildPrivateRowInput', () => {
     });
   });
 
+  it('normalizes a pasted company url into a bare domain', () => {
+    expect(
+      buildPrivateRowInput({
+        companyName: ' https://www.blabla.com/467 ',
+        category: 'travel',
+        referralLink: 'https://blabla.com/referral',
+        bonusDescription: ''
+      })
+    ).toEqual({
+      companyName: 'blabla.com',
+      companyKey: 'blabla.com',
+      category: 'travel',
+      referralLink: 'https://blabla.com/referral',
+      bonusDescription: ''
+    });
+  });
+
   it('falls back to empty strings for missing fields', () => {
     expect(buildPrivateRowInput({})).toEqual({
       companyName: '',

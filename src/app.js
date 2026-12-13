@@ -166,6 +166,26 @@ export function initApp(root) {
 
   window.addEventListener('hashchange', render);
   window.addEventListener('keydown', handleLoginModalEscape);
+
+  root.addEventListener(
+    'error',
+    (event) => {
+      const image = event.target;
+
+      if (!(image instanceof HTMLImageElement) || !image.classList.contains('company-logo__img')) {
+        return;
+      }
+
+      image.style.display = 'none';
+
+      const fallback = image.nextElementSibling;
+      if (fallback) {
+        fallback.style.display = 'flex';
+      }
+    },
+    true
+  );
+
   render();
 }
 

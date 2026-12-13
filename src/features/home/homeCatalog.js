@@ -1,4 +1,4 @@
-import { getFallbackLogoColor, getFallbackLogoIcon, getCategoryIllustration } from '../ui/fallbackLogo.js';
+import { getCategoryIllustration, renderCompanyLogo } from '../ui/fallbackLogo.js';
 import { translate, translateCategory } from '../i18n/i18n.js';
 
 const HERO_ILLUSTRATION_SRC = `${import.meta.env.BASE_URL}redesign/01-hero-referral-illustration.png`;
@@ -106,7 +106,7 @@ export function renderCompanyCards({ groups = [] } = {}) {
       <article class="public-row-card">
         ${art}
         <h3>
-          <span class="fallback-logo" style="background-color: ${getFallbackLogoColor(group.companyName)}">${getFallbackLogoIcon(group)}</span>
+          ${renderCompanyLogo(group)}
           <button class="company-copy-button" type="button" data-company-key="${group.companyKey}" title="${group.companyName}">
             <span class="truncate">${group.companyName}</span>
           </button>

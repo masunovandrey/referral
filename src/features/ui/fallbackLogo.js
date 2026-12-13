@@ -67,3 +67,57 @@ export function getFallbackLogoLetter(companyName) {
 
   return normalized.charAt(0).toUpperCase();
 }
+
+const COMPANY_DOMAIN_PATTERN = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
+
+export function normalizeCompanyDomain(companyName) {
+  const trimmed = String(companyName ?? '').trim();
+
+  if (!trimmed) {
+    return '';
+  }
+
+  const lowercased = trimmed.toLowerCase();
+  const looksLikeUrl =
+    /^[a-z][a-z0-9+.-]*:\/\//.test(lowercased) ||
+    lowercased.startsWith('www.') ||
+    lowercased.includes('/');
+
+  if (!looksLikeUrl && !COMPANY_DOMAIN_PATTERN.test(lowercased)) {
+    return trimmed;
+  }
+
+  return lowercased
+    .replace(/^[a-z][a-z0-9+.-]*:\/\//, '')
+    .replace(/^www\./, '')
+    .split(/[/?#]/, 1)[0]
+    .split('@')
+    .pop()
+    .replace(/:\d+$/, '')
+    .replace(/\.+$/, '');
+}
+
+export function getCompanyLogoUrl(companyName) {
+  const domain = normalizeCompanyDomain(companyName).toLowerCase();
+
+  if (!COMPANY_DOMAIN_PATTERN.test(domain)) {
+    return '';
+  }
+
+  return `https://logos.hunter.io/${domain}`;
+}
+
+export function renderCompanyLogo(group = {}) {
+  const color = getFallbackLogoColor(group.companyName);
+  const fallbackContent = getFallbackLogoIcon(group);
+  const logoUrl = getCompanyLogoUrl(group.companyName);
+
+  if (!logoUrl) {
+    return `<span class="fallback-logo" style="background-color: ${color}">${fallbackContent}</span>`;
+  }
+
+  return `<span class="fallback-logo fallback-logo--domain" style="background-color: ${color}">
+    <img class="company-logo__img" src="${logoUrl}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <span class="company-logo__fallback">${fallbackContent}</span>
+  </span>`;
+}

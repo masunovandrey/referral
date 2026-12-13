@@ -1,4 +1,5 @@
 import { buildCompanyKey } from '../publicRows/publicRows.model.js';
+import { normalizeCompanyDomain } from '../ui/fallbackLogo.js';
 
 export const referralCategories = [
   'e-commerce & marketplaces',
@@ -23,7 +24,7 @@ export const referralCategories = [
 ];
 
 export function buildPrivateRowInput(input) {
-  const companyName = typeof input.companyName === 'string' ? input.companyName.trim() : '';
+  const companyName = normalizeCompanyDomain(input.companyName);
 
   return {
     companyName,
@@ -35,7 +36,7 @@ export function buildPrivateRowInput(input) {
 }
 
 export function validatePrivateRowInput(input) {
-  const companyName = typeof input.companyName === 'string' ? input.companyName.trim() : '';
+  const companyName = normalizeCompanyDomain(input.companyName);
   const category = typeof input.category === 'string' ? input.category.trim() : '';
   const referralLink = typeof input.referralLink === 'string' ? input.referralLink.trim() : '';
   const bonusDescription =

@@ -1,4 +1,4 @@
-import { getFallbackLogoColor, getFallbackLogoIcon, getCategoryIllustration } from '../ui/fallbackLogo.js';
+import { getCategoryIllustration, renderCompanyLogo } from '../ui/fallbackLogo.js';
 import { translate, translateCategory } from '../i18n/i18n.js';
 
 export function renderPublicRows(groups) {
@@ -34,7 +34,7 @@ export function renderPublicRows(groups) {
               <article class="public-row-card">
                 ${art}
                 <h3>
-                  <span class="fallback-logo" style="background-color: ${getFallbackLogoColor(group.companyName)}">${getFallbackLogoIcon(group)}</span>
+                  ${renderCompanyLogo(group)}
                   <div class="public-row-card__heading">
                     <button class="company-copy-button" type="button" data-company-key="${escapeHtmlAttribute(group.companyKey)}" title="${escapeHtml(group.companyName)}">
                       <span class="truncate">${escapeHtml(group.companyName)}</span>
