@@ -1023,6 +1023,12 @@ h1 {
   color: var(--color-text-muted);
 }
 
+.field-hint {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
 .field-error {
   display: block;
   color: var(--color-danger-text);

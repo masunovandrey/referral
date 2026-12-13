@@ -15,8 +15,9 @@ export function renderCollapsibleForm({ isOpen = false, title = 'Add referral en
       <h3 class="collapsible-form__title">${title}</h3>
       <form id="collapsible-form" class="profile-form" data-role="collapsible-form">
         <label class="field">
-          <span>Company name</span>
+          <span>Company domain</span>
           <input name="companyName" type="text" autocomplete="organization" />
+          <small class="field-hint">Please use domain. Example: https://www.company.com -> company.com</small>
         </label>
         <label class="field">
           <span>Category</span>

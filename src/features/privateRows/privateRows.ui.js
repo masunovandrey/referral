@@ -53,8 +53,9 @@ export function renderPrivateRowCard(row) {
       </div>
       <form class="private-row-edit-form profile-form" data-row-id="${escapeHtmlAttribute(row.id)}" hidden>
         <label class="field">
-          <span>Company name</span>
+          <span>Company domain</span>
           <input name="companyName" type="text" value="${escapeHtmlAttribute(row.companyName)}" autocomplete="organization" />
+          <small class="field-hint">Please use domain. Example: https://www.company.com -> company.com</small>
           <small class="field-error" data-role="companyName-error"></small>
         </label>
         <label class="field">
