@@ -1,7 +1,7 @@
 import { getCategoryIllustration, renderCompanyLogo } from '../ui/fallbackLogo.js';
 import { translate, translateCategory } from '../i18n/i18n.js';
 
-const HERO_ILLUSTRATION_SRC = `${import.meta.env.BASE_URL}redesign/01-hero-referral-illustration.png`;
+const HERO_ILLUSTRATION_SRC = `${import.meta.env.BASE_URL}redesign/main-hands.png`;
 
 export function renderHero() {
   const heroTitle = translate('home.hero.title');
