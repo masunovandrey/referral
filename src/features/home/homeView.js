@@ -5,7 +5,8 @@ import { renderCategoryMenu, renderHero, renderSearchInput, renderCompanyCards }
 export function renderHomeView(viewModel, emailAuthViewModel, catalog = { groups: [], categories: [], selectedCategory: '', query: '' }, loginOpen = false) {
   const header = renderHeader({
     isAuthenticated: viewModel.isAuthenticated,
-    isEmailVerified: viewModel.isEmailVerified
+    isEmailVerified: viewModel.isEmailVerified,
+    showLogout: viewModel.showLogout
   });
 
   const hero = renderHero();
@@ -17,10 +18,6 @@ export function renderHomeView(viewModel, emailAuthViewModel, catalog = { groups
     <main class="layout">
       ${header}
       <section class="panel auth-panel">
-        <div class="panel-header">
-          <div></div>
-          ${viewModel.showLogout ? '<button id="logout-button" class="action-button" type="button">Log out</button>' : ''}
-        </div>
         ${viewModel.isAuthenticated ? `<p class="lede">Signed in as ${escapeHtml(viewModel.identityLabel)}.</p>` : ''}
         ${viewModel.showVerificationBanner ? renderVerificationBanner(viewModel.identityLabel) : ''}
         ${hero}

@@ -3,7 +3,7 @@ import { getLanguage } from '../i18n/i18n.js';
 const LANGUAGE_LABELS = { en: 'EN', ru: 'RU', de: 'DE' };
 const LOGO_SRC = `${import.meta.env.BASE_URL}redesign/logo.png`;
 
-export function renderHeader({ isAuthenticated = false, isEmailVerified = false } = {}) {
+export function renderHeader({ isAuthenticated = false, isEmailVerified = false, showLogout = false } = {}) {
   const isProfileAvailable = Boolean(isAuthenticated) && isEmailVerified;
   const actionLabel = isProfileAvailable ? 'Profile' : 'Login';
   const actionRole = isProfileAvailable ? 'open-profile' : 'open-login';
@@ -25,6 +25,7 @@ export function renderHeader({ isAuthenticated = false, isEmailVerified = false 
             <button type="button" class="language-menu__item" data-language="ru">RU</button>
           </div>
         </div>
+        ${showLogout ? '<button id="logout-button" class="app-header__action" type="button">Log out</button>' : ''}
         <button class="app-header__action" type="button" data-role="${actionRole}">${actionLabel}</button>
       </div>
     </header>
