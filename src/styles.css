@@ -394,6 +394,8 @@ select {
 
 .auth-panel .hero {
   grid-template-columns: minmax(0, 1fr);
+  min-height: clamp(120px, 32vw, 368px);
+  padding-bottom: 16px;
 }
 
 .auth-panel .hero__art {
