@@ -255,6 +255,10 @@ function renderHomePage(root, user, emailAuthMode, setEmailAuthMode, refreshUser
     query: catalogQuery
   }, loginOpen);
 
+  root.querySelector('.app-header__logo')?.addEventListener('click', () => {
+    playMeowSound();
+  });
+
   if (viewModel.isAuthenticated) {
     root.querySelector('#logout-button')?.addEventListener('click', async () => {
       await signOutUser();
@@ -580,8 +584,16 @@ function showCopyToast(root, message) {
 }
 
 function playCoinSound() {
+  playAudio('sounds/cash.mp3');
+}
+
+function playMeowSound() {
+  playAudio('sounds/meow.mp3');
+}
+
+function playAudio(fileName) {
   try {
-    const audio = new Audio(`${import.meta.env.BASE_URL}sounds/mario-coin.wav`);
+    const audio = new Audio(`${import.meta.env.BASE_URL}${fileName}`);
     audio.currentTime = 0;
     void audio.play().catch(() => {});
   } catch (error) {
