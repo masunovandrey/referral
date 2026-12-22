@@ -17,6 +17,7 @@ export function renderHomeView(viewModel, emailAuthViewModel, catalog = { groups
   return `
     <main class="layout">
       ${header}
+      <div id="copy-toast" class="copy-toast" role="status" aria-live="polite" hidden></div>
       <section class="panel auth-panel">
         ${viewModel.isAuthenticated ? `<p class="lede">Signed in as ${escapeHtml(viewModel.identityLabel)}.</p>` : ''}
         ${viewModel.showVerificationBanner ? renderVerificationBanner(viewModel.identityLabel) : ''}

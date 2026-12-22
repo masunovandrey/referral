@@ -1415,3 +1415,25 @@ h1 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Copy toast */
+
+.copy-toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  max-width: min(420px, calc(100vw - 32px));
+  border-radius: var(--radius-md);
+  background: #e0a82e;
+  padding: 12px 18px;
+  color: #1a1a1a;
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  text-align: center;
+}
+
+.copy-toast[hidden] {
+  display: none;
+}

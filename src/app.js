@@ -49,6 +49,7 @@ import { renderPublicRows } from './features/publicRows/publicRows.ui.js';
 import { getHashPath, navigateTo, resolveRoute, routes } from './router.js';
 
 let profileToastTimer;
+let copyToastTimer;
 
 let catalogQuery = '';
 let catalogCategory = '';
@@ -514,7 +515,7 @@ async function loadPublicCatalog(root) {
 
     container.classList.remove('placeholder');
     container.innerHTML = renderPublicRows(groups);
-    wireCompanyCopyButtons(container, groups);
+    wireCompanyCopyButtons(container, groups, root);
   } catch (error) {
     console.error('Failed to load public rows:', error);
     container.classList.add('placeholder');
@@ -526,7 +527,7 @@ async function loadPublicCatalog(root) {
   }
 }
 
-function wireCompanyCopyButtons(container, groups) {
+function wireCompanyCopyButtons(container, groups, root) {
   const feedback = container.querySelector('#public-catalog-feedback');
 
   for (const button of container.querySelectorAll('[data-company-key]')) {
@@ -547,10 +548,7 @@ function wireCompanyCopyButtons(container, groups) {
         await navigator.clipboard.writeText(row.referralLink);
         playCoinSound();
 
-        if (feedback) {
-          feedback.textContent = `Copied referral link for ${group.companyName}.`;
-          feedback.classList.add('form-feedback--success');
-        }
+        showCopyToast(root, `Copied referral link for ${group.companyName}.`);
 
         try {
           await incrementPublicRowClicks(row.id);
@@ -565,6 +563,20 @@ function wireCompanyCopyButtons(container, groups) {
       }
     });
   }
+}
+
+function showCopyToast(root, message) {
+  const toast = root.querySelector('#copy-toast');
+  if (!toast) {
+    return;
+  }
+
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(copyToastTimer);
+  copyToastTimer = window.setTimeout(() => {
+    toast.hidden = true;
+  }, 2000);
 }
 
 function playCoinSound() {
