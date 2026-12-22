@@ -31,12 +31,12 @@ export function renderPublicRows(groups) {
               : 'Uncategorized';
 
             return `
-              <article class="public-row-card">
+              <article class="public-row-card" data-company-key="${escapeHtmlAttribute(group.companyKey)}">
                 ${art}
                 <h3>
                   ${renderCompanyLogo(group)}
                   <div class="public-row-card__heading">
-                    <button class="company-copy-button" type="button" data-company-key="${escapeHtmlAttribute(group.companyKey)}" title="${escapeHtml(group.companyName)}">
+                    <button class="company-copy-button" type="button" title="${escapeHtml(group.companyName)}">
                       <span class="truncate">${escapeHtml(group.companyName)}</span>
                     </button>
                   </div>

@@ -103,11 +103,11 @@ export function renderCompanyCards({ groups = [] } = {}) {
     const categoriesText = (group.categories ?? []).map(translateCategory).join(', ');
 
     return `
-      <article class="public-row-card">
+      <article class="public-row-card" data-company-key="${group.companyKey}">
         ${art}
         <h3>
           ${renderCompanyLogo(group)}
-          <button class="company-copy-button" type="button" data-company-key="${group.companyKey}" title="${group.companyName}">
+          <button class="company-copy-button" type="button" title="${group.companyName}">
             <span class="truncate">${group.companyName}</span>
           </button>
         </h3>
