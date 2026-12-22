@@ -493,9 +493,10 @@ async function loadPublicCatalog(root) {
 
   try {
     const rows = await listPublicRows();
+    const allGroups = groupPublicRowsByCompany(rows);
     const filteredRows = filterPublicRows(rows, { query: catalogQuery, category: catalogCategory });
     const groups = groupPublicRowsByCompany(filteredRows);
-    catalogCategories = [...new Set(groups.flatMap((group) => group.categories))].sort();
+    catalogCategories = [...new Set(allGroups.flatMap((group) => group.categories))].sort();
 
     const categoryMenu = root.querySelector('.catalog-menu');
     if (categoryMenu) {
